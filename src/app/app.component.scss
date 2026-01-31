@@ -1,0 +1,229 @@
+// ✅ Force white menu in ALL modes
+ion-menu {
+  --background: #ffffff !important; // Force white
+  --width: 280px;
+
+  // ✅ Override ion-menu background
+  &::part(container) {
+    background: #ffffff !important;
+  }
+
+  ion-header {
+    ion-toolbar {
+      --background: #3b82f6 !important;
+      --color: #ffffff !important;
+      --padding-top: 20px;
+      --padding-bottom: 20px;
+    }
+  }
+
+  .menu-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    // background: #3b82f6; // Ensure blue background
+
+    .user-avatar {
+      margin-right: 16px;
+
+      .avatar-icon {
+        font-size: 56px;
+        color: #ffffff !important;
+      }
+    }
+
+    .user-info {
+      flex: 1;
+
+      .user-name {
+        margin: 0 0 4px 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff !important;
+      }
+
+      .user-location {
+        margin: 0;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9) !important;
+        display: flex;
+        align-items: center;
+
+        .location-icon {
+          font-size: 14px;
+          margin-right: 4px;
+          color: rgba(255, 255, 255, 0.9) !important;
+        }
+      }
+    }
+  }
+
+  ion-content {
+    --background: #ffffff !important; // ✅ Force white content
+    background: #ffffff !important; // ✅ Direct background
+    
+    // ✅ Override shadow DOM
+    &::part(background) {
+      background: #ffffff !important;
+    }
+    
+    &::part(scroll) {
+      background: #ffffff !important;
+    }
+  }
+
+  .menu-list {
+    padding: 12px 0;
+    background: #ffffff !important; // ✅ Force white
+
+    .menu-item {
+      --background: #ffffff !important; // ✅ White item background
+      --color: #1f2937 !important; // Black text
+      --padding-start: 20px;
+      --padding-end: 20px;
+      --inner-padding-end: 0;
+      margin: 4px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+
+      &:hover {
+        --background: #f3f4f6 !important;
+      }
+
+      .menu-icon {
+        font-size: 22px;
+        margin-right: 16px;
+        color: #1f2937 !important; // ✅ Black icon (not gray)
+      }
+
+      ion-label {
+        font-weight: 500;
+        color: #1f2937 !important; // ✅ Black label
+      }
+    }
+  }
+
+  ion-footer {
+    background: #ffffff !important; // ✅ White footer background
+    
+    ion-toolbar {
+      --background: #ffffff !important;
+      --border-width: 1px 0 0 0;
+      --border-color: #e5e7eb;
+      --padding-top: 8px;
+      --padding-bottom: 8px;
+    }
+
+    .logout-item {
+      --background: #ffffff !important;
+      --color: #ef4444 !important;
+      --padding-start: 20px;
+      margin: 8px 12px;
+
+      .menu-icon {
+        font-size: 22px;
+        margin-right: 16px;
+        color: #ef4444 !important;
+      }
+
+      ion-label {
+        font-weight: 600;
+        color: #ef4444 !important;
+      }
+    }
+  }
+}
+
+// ✅ Global override for ion-menu items
+ion-menu {
+  ion-list {
+    background: #ffffff !important;
+  }
+
+  ion-item {
+    --background: #ffffff !important;
+    --color: #1f2937 !important;
+    background: #ffffff !important;
+    
+    ion-icon {
+      color: #1f2937 !important; // Black icon
+    }
+    
+    ion-label {
+      color: #1f2937 !important; // Black label
+    }
+  }
+
+  .logout-item {
+    --background: #ffffff !important;
+    --color: #ef4444 !important;
+    background: #ffffff !important;
+    
+    ion-icon {
+      color: #ef4444 !important;
+    }
+    
+    ion-label {
+      color: #ef4444 !important;
+    }
+  }
+}
+
+// ✅ Dark mode override - FORCE white everywhere
+@media (prefers-color-scheme: dark) {
+  ion-menu {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+
+    &::part(container) {
+      background: #ffffff !important;
+    }
+
+    ion-content {
+      --background: #ffffff !important;
+      background: #ffffff !important;
+      
+      &::part(background) {
+        background: #ffffff !important;
+      }
+    }
+
+    ion-list {
+      background: #ffffff !important;
+    }
+
+    .menu-item {
+      --background: #ffffff !important;
+      --color: #1f2937 !important;
+      background: #ffffff !important;
+      
+      .menu-icon {
+        color: #1f2937 !important;
+      }
+
+      ion-label {
+        color: #1f2937 !important;
+      }
+
+      &:hover {
+        --background: #f3f4f6 !important;
+      }
+    }
+
+    ion-footer {
+      background: #ffffff !important;
+      
+      ion-toolbar {
+        --background: #ffffff !important;
+      }
+    }
+  }
+}
+
+// ✅ Additional global override
+:root {
+  ion-menu {
+    --ion-background-color: #ffffff !important;
+    --ion-item-background: #ffffff !important;
+  }
+}

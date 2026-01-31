@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="header-title">
+      <div class="title-content">
+        <div class="user-header">
+          <div class="user-avatar-header">
+            <!-- <span class="avatar-initial">{{ userName.charAt(0).toUpperCase() }}</span> -->
+          </div>
+          <div class="user-info-header">
+            <span class="greeting">{{ userName }}</span>
+            <!-- <span class="user-location">LI</span> -->
+          </div>
+        </div>
+        <!-- <ion-icon name="notifications-outline" class="notification-icon"></ion-icon> -->
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Pull to Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-down-outline"
+      pullingText="Pull to refresh"
+      refreshingSpinner="crescent"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="home-container">
+    <!-- Recent Leads Header -->
+    <div class="section-header">
+      <h2 class="section-title">Recent Leads</h2>
+    </div>
+
+    <!-- Loading Spinner (Initial Load) -->
+    <div *ngIf="isLoading && leads.length === 0" class="loading-container">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="loading-text">Loading leads...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && leads.length === 0" class="empty-state">
+      <ion-icon name="document-text-outline" class="empty-icon"></ion-icon>
+      <h3>No Leads Today</h3>
+      <p>You don't have any leads assigned for today.</p>
+    </div>
+
+    <!-- Leads List -->
+    <div class="leads-container" *ngIf="uniqueUsers.length > 0">
+
+  <!-- Loop through Assigned Users -->
+  <div *ngFor="let assignedUser of uniqueUsers" class="user-group">
+    
+   
+  <div class="user-group-header">
+  <span>{{ assignedUser }}</span>
+</div>
+
+
+    <!-- Loop through leads for that user -->
+    <div *ngFor="let lead of groupedLeads[assignedUser ]" class="lead-card">
+
+      <!-- Date -->
+      <div class="lead-datetime">
+        <span class="lead-datetime-info">{{ getCreatedDate(lead) }}</span>
+      </div>
+
+      <div class="lead-header">
+        <div class="user-avatar">
+          <span class="avatar-text">{{ getCustomerInitial(lead) }}</span>
+        </div>
+
+        <div class="lead-info">
+          <h3 class="lead-name">{{ getCustomerName(lead) }}</h3>
+          <p class="lead-location">{{ getLocation(lead) }}</p>
+        </div>
+
+        <!-- REMOVE ASSIGNED_TO INSIDE CARD (not needed now) -->
+        <!-- Action Buttons -->
+        <div class="lead-actions">
+          <button class="action-btn call-btn" (click)="callLead(lead)" [disabled]="!getCustomerPhone(lead)">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>Call now</span>
+          </button>
+          <button class="action-btn message-btn" (click)="sendMessage(lead)" [disabled]="!getCustomerPhone(lead)">
+            <ion-icon name="chatbubble-outline"></ion-icon>
+            <span>Send message</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Requirement Box -->
+      <div class="lead-requirement-box">
+        <span class="requirement-label">Requirement -</span>
+        <span class="requirement-value">{{ getRequirement(lead) }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll 
+      threshold="100px" 
+      (ionInfinite)="loadMoreLeads($event)"
+      [disabled]="!hasMoreData">
+      <ion-infinite-scroll-content
+        loadingSpinner="crescent"
+        loadingText="Loading more leads...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ion-content>

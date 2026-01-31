@@ -1,0 +1,42 @@
+<ion-app>
+  <ion-menu side="start" menuId="main-menu" contentId="main-content" type="overlay">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <div class="menu-header">
+          <div class="user-avatar">
+            <ion-icon name="person-circle" class="avatar-icon"></ion-icon>
+          </div>
+          <div class="user-info">
+            <h2 class="user-name">{{ userName }}</h2>
+            <p class="user-location">
+              <ion-icon name="location-outline" class="location-icon"></ion-icon>
+              {{ userLocation }}
+            </p>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <ion-list lines="none" class="menu-list">
+        <ion-menu-toggle auto-hide="false" *ngFor="let item of menuItems">
+          <ion-item button (click)="navigateTo(item.route)" detail="false" class="menu-item">
+            <ion-icon [name]="item.icon" slot="start" class="menu-icon"></ion-icon>
+            <ion-label>{{ item.title }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+
+    <!-- <ion-footer>
+      <ion-toolbar>
+        <ion-item button (click)="logout()" detail="false" class="logout-item" lines="none">
+          <ion-icon name="log-out-outline" slot="start" class="menu-icon"></ion-icon>
+          <ion-label>Logout</ion-label>
+        </ion-item>
+      </ion-toolbar>
+    </ion-footer> -->
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

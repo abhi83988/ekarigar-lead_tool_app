@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+www/
+.angular/
+
+# OS files
+__MACOSX/
+
+# Environment files
+.env

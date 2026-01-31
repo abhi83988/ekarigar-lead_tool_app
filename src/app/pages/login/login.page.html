@@ -1,0 +1,60 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <img src="assets/images/ekarigar-logo.png" alt="Ekarigar Logo" class="logo" />
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Username Input (changed from email) -->
+      <div class="input-group">
+        <ion-label class="input-label">Username or Email</ion-label>
+        <ion-input
+          type="text"
+          formControlName="username"
+          placeholder="Enter your username or email"
+          fill="outline"
+          class="custom-input"
+          [class.invalid]="username?.invalid && username?.touched"
+        ></ion-input>
+        <ion-text color="danger" *ngIf="username?.invalid && username?.touched" class="error-text">
+          <small>Please enter your username or email</small>
+        </ion-text>
+      </div>
+
+      <!-- Password Input -->
+      <div class="input-group">
+        <ion-label class="input-label">Password</ion-label>
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="••••••••••••"
+          fill="outline"
+          class="custom-input"
+          [class.invalid]="password?.invalid && password?.touched"
+        >
+          <ion-icon 
+            slot="end" 
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            (click)="togglePasswordVisibility()"
+            class="password-toggle"
+          ></ion-icon>
+        </ion-input>
+        <ion-text color="danger" *ngIf="password?.invalid && password?.touched" class="error-text">
+          <small>Password must be at least 4 characters</small>
+        </ion-text>
+      </div>
+
+      <!-- Continue Button -->
+      <ion-button
+        expand="block"
+        type="submit"
+        class="continue-btn"
+        [disabled]="loginForm.invalid"
+      >
+        Continue
+      </ion-button>
+    </form>
+  </div>
+</ion-content>
