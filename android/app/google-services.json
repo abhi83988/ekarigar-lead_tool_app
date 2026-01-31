@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "840124085417",
+    "project_id": "leadstool-e56bb",
+    "storage_bucket": "leadstool-e56bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840124085417:android:43b86174e75e9b65c325b8",
+        "android_client_info": {
+          "package_name": "com.ekarigar.leads"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZZJUnFfb3ilfF-cotQCH3KaEP6c7BP0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
